@@ -1,0 +1,56 @@
+.navbar{
+  background-color: white;
+  display:flex;
+  justify-content:space-between;
+  padding:12px 48px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+
+.logo{
+  width:46px;
+  height:46px;
+  object-fit:contain;
+  margin-left: 48px;
+}
+
+.brand-name{
+  font-size:20px;
+  font-weight:700;
+  color:#111;
+}
+
+.navbar ul{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.navbar li{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  display:flex;
+  align-items:center;
+  margin-right: 48px;
+}
+
+.navbar a{
+  text-decoration:none;
+  color:#222;
+  font-weight:600;
+  font-size:15px;
+}
+
+.navbar a:hover{
+  color:#f26a2e;
+}

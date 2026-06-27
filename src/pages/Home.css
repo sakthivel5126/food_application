@@ -1,0 +1,140 @@
+.restaurant-container{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:20px;
+    padding:24px 48px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.card{
+    border: solid 1px white;
+    border-radius:15px;
+    overflow:hidden;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+    height: 100%;
+   
+}
+
+.card:hover{
+    border:solid 1px black;
+    
+}
+
+.card-image{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-body{
+    padding:12px 14px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.card-body h3{
+    margin:0;
+    font-size:18px;
+    line-height:1.3;
+}
+
+.cuisine{
+    color:gray;
+    margin:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:14px;
+}
+
+.cost{
+    margin:0;
+    font-size:16px;
+    font-weight:600;
+}
+
+.bottom-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:4px;
+}
+
+.rating{
+    background:green;
+    color:white;
+    padding:5px 8px;
+    border-radius:4px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.time{
+    font-weight:bold;
+    font-size:18px;
+}
+
+.restaurant-details{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 48px 40px;
+}
+
+.details-header{
+    margin-bottom: 20px;
+}
+
+.details-header h1{
+    margin: 0 0 8px;
+}
+
+.details-header p{
+    margin: 4px 0;
+    color: #555;
+}
+
+.menu-list{
+    display:grid;
+    gap:16px;
+}
+
+.menu-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    border:1px solid #e6e6e6;
+    border-radius:12px;
+    padding:16px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.menu-card h3{
+    margin:0 0 6px;
+}
+
+.menu-card p{
+    margin:4px 0;
+    color:#666;
+}
+
+.menu-price{
+    font-weight:700;
+    color:#111;
+}
+
+.add-cart-btn{
+    background:#f26a2e;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:10px 14px;
+    cursor:pointer;
+    font-weight:600;
+}

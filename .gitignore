@@ -18,6 +18,11 @@
 .env.test.local
 .env.production.local
 
+# duplicate/local backup folders
+/__MACOSX
+/__MACOSX - Copy
+/node_modules - Copy
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

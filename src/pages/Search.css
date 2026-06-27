@@ -1,0 +1,56 @@
+.search-container{
+    width:90%;
+    margin:40px auto;
+    height:100%;
+}
+
+.search-container h1{
+    margin-bottom:25px;
+}
+
+.search-box{
+    display:flex;
+    gap:15px;
+    margin-bottom:40px;
+    width:95%;
+    margin-left: 48px;;
+}
+
+.search-box input{
+    flex:1;
+    padding:12px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.search-box button{
+    padding:12px 25px;
+    background:#fc8019;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:48px;
+}
+
+.restaurant-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.search-card{
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.rating{
+    display:inline-block;
+    margin-top:10px;
+    background:#48c479;
+    color:white;
+    padding:5px 10px;
+    border-radius:4px;
+}
