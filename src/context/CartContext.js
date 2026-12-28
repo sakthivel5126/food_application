@@ -46,6 +46,12 @@ function CartProvider({ children }) {
     );
   };
 
+  const removeFromCart = (id) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  };
+
+  const clearCart = () => setCartItems([]);
+
   const cartCount = useMemo(
     () => cartItems.reduce((total, item) => total + item.quantity, 0),
     [cartItems]
@@ -57,7 +63,18 @@ function CartProvider({ children }) {
   );
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, increaseQuantity, decreaseQuantity, cartCount, cartTotal }}>
+    <CartContext.Provider
+      value={{
+        cartItems,
+        addToCart,
+        increaseQuantity,
+        decreaseQuantity,
+        removeFromCart,
+        clearCart,
+        cartCount,
+        cartTotal
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
