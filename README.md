@@ -1,5 +1,7 @@
 # FoodHub — Food Ordering Application
 
+**[Live demo](https://foodhub-sv.vercel.app)** (simulated payments)
+
 A full-stack food ordering web application built with **React**, **Node.js**, **Express**, and **MongoDB** (with an automatic local JSON persistence fallback for zero-config local development).
 
 ## Overview & Problem Statement
