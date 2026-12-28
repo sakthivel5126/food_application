@@ -1,35 +1,32 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./Search.css";
+import "./Pages.css";
 
 function Search() {
   const [restaurants, setRestaurants] = useState([]);
   const [searchText, setSearchText] = useState("");
-  const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+  const [vegOnly, setVegOnly] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch("/data/Restaurant.json")
       .then((res) => res.json())
-      .then((data) => {
-        setRestaurants(data);
-        setFilteredRestaurants(data);
-      });
+      .then((data) => setRestaurants(data))
+      .catch(() => {});
   }, []);
 
-  const handleSearch = (e) => {
-    const value = e.target.value;
-    setSearchText(value);
+  const filteredRestaurants = restaurants.filter((restaurant) => {
+    const matchesText =
+      restaurant.info.name.toLowerCase().includes(searchText.toLowerCase()) ||
+      restaurant.info.cuisines.join(" ").toLowerCase().includes(searchText.toLowerCase());
+    const matchesVeg = !vegOnly || Boolean(restaurant.info.veg);
+    return matchesText && matchesVeg;
+  });
 
-    const filtered = restaurants.filter((restaurant) =>
-      restaurant.info.name.toLowerCase().includes(value.toLowerCase())
-    );
-
-    setFilteredRestaurants(filtered);
-  };
-
-  
-  const displayedRestaurants = searchText
+  const displayedRestaurants = searchText || vegOnly
     ? filteredRestaurants
     : filteredRestaurants.slice(0, 10);
 
@@ -40,27 +37,38 @@ function Search() {
       <div className="search-container">
         <h1>Search Restaurants</h1>
 
-        <input
-          type="text"
-          placeholder="Search Restaurant..."
-          value={searchText}
-          onChange={handleSearch}
-          className="search-input"
-        />
+        <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 16 }}>
+          <input
+            type="text"
+            placeholder="Search by restaurant or cuisine..."
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            className="search-input"
+            style={{ marginBottom: 0 }}
+          />
+          <button
+            type="button"
+            className={`filter-pill ${vegOnly ? "active" : ""}`}
+            onClick={() => setVegOnly((v) => !v)}
+          >
+            Pure Veg Only
+          </button>
+        </div>
 
-      
-        <h2>
-          {searchText ? "Search Results" : "Top Restaurants"}
-        </h2>
+        <h2>{searchText || vegOnly ? "Search Results" : "Top Restaurants"}</h2>
 
         <div className="restaurant-container">
           {displayedRestaurants.length > 0 ? (
             displayedRestaurants.map((restaurant) => (
-              <div className="search-card" key={restaurant.info.id}>
+              <div
+                className="search-card"
+                key={restaurant.info.id}
+                style={{ cursor: "pointer" }}
+                onClick={() => navigate(`/restaurant/${restaurant.info.id}`)}
+              >
                 <h3>{restaurant.info.name}</h3>
-                <span className="rating">
-                   {restaurant.info.avgRating}
-                </span>
+                <p style={{ fontSize: 13, color: "#686b78", margin: "4px 0" }}>{restaurant.info.cuisines.join(", ")}</p>
+                <span className="rating">{restaurant.info.avgRating} ★</span>
               </div>
             ))
           ) : (
